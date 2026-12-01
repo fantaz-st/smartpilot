@@ -38,6 +38,7 @@ export default function ImageBlock({ attributes = {}, galleryGroup = "gallery" }
   const hNum = pxNumber(displayHeight) ?? pxNumber(height) ?? Math.round(wNum * 0.66);
   const objectFit = scale === "contain" ? "contain" : "cover";
   const commonAlt = caption || alt || "";
+  const imageLinkSx = { display: "block", width: "100%", lineHeight: 0 };
 
   if (aspectRatio) {
     const Img = (
@@ -57,14 +58,14 @@ export default function ImageBlock({ attributes = {}, galleryGroup = "gallery" }
       <Box component="figure" sx={{ m: 0, my: 2, display: "flex", flexDirection: "column", alignItems: justify, width: "100%" }}>
         {linkProps ? (
           isInternal(linkProps.href) ? (
-            <MUILink component={NextLink} {...linkProps}>
+            <MUILink component={NextLink} sx={imageLinkSx} {...linkProps}>
               {Img}
             </MUILink>
           ) : (
-            <MUILink {...linkProps}>{Img}</MUILink>
+            <MUILink sx={imageLinkSx} {...linkProps}>{Img}</MUILink>
           )
         ) : (
-          <a href={url} data-fancybox={galleryGroup} data-caption={caption || alt || ""}>
+          <a href={url} data-fancybox={galleryGroup} data-caption={caption || alt || ""} style={imageLinkSx}>
             {Img}
           </a>
         )}
@@ -81,14 +82,14 @@ export default function ImageBlock({ attributes = {}, galleryGroup = "gallery" }
 
   const content = linkProps ? (
     isInternal(linkProps.href) ? (
-      <MUILink component={NextLink} {...linkProps}>
+      <MUILink component={NextLink} sx={imageLinkSx} {...linkProps}>
         {imgEl}
       </MUILink>
     ) : (
-      <MUILink {...linkProps}>{imgEl}</MUILink>
+      <MUILink sx={imageLinkSx} {...linkProps}>{imgEl}</MUILink>
     )
   ) : (
-    <a href={url} data-fancybox={galleryGroup} data-caption={caption || alt || ""}>
+    <a href={url} data-fancybox={galleryGroup} data-caption={caption || alt || ""} style={imageLinkSx}>
       {imgEl}
     </a>
   );
