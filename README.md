@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SmartPilot
 
-## Getting Started
+Localized Next.js frontend for SmartPilot content published through WordPress GraphQL.
 
-First, run the development server:
+## Requirements
+
+- Node.js 20 or newer
+- A WordPress GraphQL endpoint, such as WPGraphQL
+
+## Setup
+
+1. Copy `.env.example` to `.env.local`.
+2. Set `WP_GRAPHQL_ENDPOINT` to the WordPress GraphQL URL.
+3. Set `SITE_URL` to the public frontend URL.
+4. Install and start the project:
+
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:3000. The root route redirects to the preferred locale, with Croatian (`hr`) as the default.
+
+## Commands
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run lint
+npm run build
+npm run start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Content and localization
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+- Locales are defined in `src/settings/i18n.js`.
+- Croatian uses `/hr` and `/novosti`; English uses `/en` and `/news`.
+- WordPress menu names are configured in `src/settings/site.js`.
+- GraphQL queries are in `src/lib/queries.js` and `src/lib/queriesTranslations.js`.
+- CMS block rendering is handled by `src/components/BlockRenderer/BlockRenderer.jsx`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deployment
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Configure both environment variables in the deployment platform. Run `npm run build` before deployment and ensure the WordPress endpoint is reachable from the build/runtime environment.

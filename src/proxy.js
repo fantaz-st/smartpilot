@@ -3,7 +3,7 @@ import { i18n } from "./settings/i18n";
 
 const PUBLIC_FILE = /\.(.*)$/;
 
-export function middleware(req) {
+export function proxy(req) {
   const { pathname, search } = req.nextUrl;
 
   if (
@@ -21,6 +21,22 @@ export function middleware(req) {
   const first = segments[0];
 
   if (i18n.locales.includes(first)) {
+    const rest = segments.slice(1);
+
+    if (first === "hr" && rest[0] === "news") {
+      const url = req.nextUrl.clone();
+      url.pathname = ["", "hr", "novosti", ...rest.slice(1)].join("/").replace(/\/+/g, "/");
+      url.search = search;
+      return NextResponse.redirect(url);
+    }
+
+    if (first === "en" && rest[0] === "novosti") {
+      const url = req.nextUrl.clone();
+      url.pathname = ["", "en", "news", ...rest.slice(1)].join("/").replace(/\/+/g, "/");
+      url.search = search;
+      return NextResponse.redirect(url);
+    }
+
     return NextResponse.next();
   }
 

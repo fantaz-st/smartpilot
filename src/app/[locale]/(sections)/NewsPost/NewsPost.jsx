@@ -6,8 +6,34 @@ import BlockRenderer from "@/components/BlockRenderer/BlockRenderer";
 import Image from "next/image";
 import classes from "./NewsPost.module.css";
 import { wpLangFromLocale } from "@/lib/lang";
+import safeParseBlocks from "@/functions/safeParseBlocks";
 
 export const revalidate = 300;
+
+export async function generateMetadata({ params }) {
+  const { slug, locale } = await params;
+  const data = await wpFetch(POST_BY_SLUG, { slug, lang: wpLangFromLocale(locale) });
+  const post = data?.posts?.nodes?.[0];
+  if (!post) return {};
+
+  const image = post.featuredImage?.node?.sourceUrl;
+  const segment = locale === "hr" ? "novosti" : "news";
+
+  return {
+    title: post.title,
+    alternates: {
+      canonical: `/${locale}/${segment}/${post.slug}/`,
+    },
+    openGraph: {
+      title: post.title,
+      type: "article",
+      publishedTime: post.date,
+      modifiedTime: post.modified,
+      locale,
+      images: image ? [image] : [],
+    },
+  };
+}
 
 export default async function NewsPost({ params, backHref, backLabel }) {
   const { slug, locale } = await params;
@@ -16,7 +42,7 @@ export default async function NewsPost({ params, backHref, backLabel }) {
   const p = data?.posts?.nodes?.[0];
   if (!p) return notFound();
 
-  const blocks = Array.isArray(p.blocks) ? p.blocks : typeof p.blocks === "string" ? JSON.parse(p.blocks) : [];
+  const blocks = safeParseBlocks(p.blocks);
 
   return (
     <Container className={classes.container}>

@@ -21,8 +21,14 @@ export default function Footer({ menuItems = [], locale }) {
               {site.footer?.summary?.text[locale]}
             </Typography>
             <div className={classes.euLogos}>
-              <Image src="/images/funded-eu-hr.svg" alt="Financira Europska Unija" width={200} height={80} sizes="(max-width: 900px) 45vw, 200px" className={classes.euLogo} />
-              <Image src="/images/funded-eu-en.svg" alt="Funded by the European Union" width={200} height={80} sizes="(max-width: 900px) 45vw, 200px" className={classes.euLogo} />
+              <Image
+                src={locale === "hr" ? "/images/funded-eu-hr.svg" : "/images/funded-eu-en.svg"}
+                alt={locale === "hr" ? "Financira Europska Unija" : "Funded by the European Union"}
+                width={200}
+                height={80}
+                sizes="(max-width: 900px) 45vw, 200px"
+                className={classes.euLogo}
+              />
             </div>
           </div>
 
@@ -57,7 +63,7 @@ export default function Footer({ menuItems = [], locale }) {
 
         <div className={classes.bottom}>
           <Typography variant="body2" className={classes.copy}>
-            © {new Date().getFullYear()} {site.footer?.copyright?.vlasnik}
+            © {new Date().getFullYear()} {locale === "hr" ? site.footer?.copyright?.vlasnik : site.footer?.copyright?.owner}
           </Typography>
 
           <div className={classes.bottomLinks}>

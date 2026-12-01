@@ -117,7 +117,7 @@ const Header = ({ menuItems = [], locale }) => {
 
           <div className={classes.drawerNav}>
             {menuTree.map((item) => {
-              const hasChildren = item.children?.length > 0;
+              const hasChildren = item.childNodes?.length > 0;
               const isOpen = !!expanded[item.databaseId];
 
               return (
@@ -141,7 +141,7 @@ const Header = ({ menuItems = [], locale }) => {
 
                   {hasChildren && (
                     <div className={`${classes.drawerSub} ${isOpen ? classes.drawerSubOpen : ""}`}>
-                      {item.children.map((child) => (
+                      {item.childNodes.map((child) => (
                         <Link key={child.databaseId} href={child.uri} className={classes.drawerSubLink} onClick={closeDrawer}>
                           {child.label}
                         </Link>

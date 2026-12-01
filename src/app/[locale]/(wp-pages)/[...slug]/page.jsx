@@ -7,10 +7,36 @@ import Image from "next/image";
 import Link from "next/link";
 import classes from "./page.module.css";
 import { fmtDate } from "@/functions/date";
+import safeParseBlocks from "@/functions/safeParseBlocks";
 
 import HomeIcon from "@mui/icons-material/Home";
 
 export const revalidate = 300;
+
+export async function generateMetadata(props) {
+  const { locale, slug } = await props.params;
+  const segments = Array.isArray(slug) ? slug : [slug].filter(Boolean);
+  const path = `/${segments.join("/")}/`;
+
+  const pageData = await wpFetch(PAGE_BY_PATH, { path });
+  const page = pageData?.page;
+  if (!page) return {};
+
+  const image = page.featuredImage?.node?.sourceUrl;
+
+  return {
+    title: page.title,
+    alternates: {
+      canonical: `/${locale}/${segments.join("/")}/`,
+    },
+    openGraph: {
+      title: page.title,
+      type: "article",
+      locale,
+      images: image ? [image] : [],
+    },
+  };
+}
 
 export default async function WpPage(props) {
   const { slug } = await props.params;
@@ -22,7 +48,7 @@ export default async function WpPage(props) {
   const page = pageData?.page;
   if (!page) return notFound();
 
-  const blocks = Array.isArray(page.blocks) ? page.blocks : typeof page.blocks === "string" ? JSON.parse(page.blocks) : [];
+  const blocks = safeParseBlocks(page.blocks);
 
   const ancestors = page.ancestors?.nodes || [];
   const children = page.children?.nodes || [];
