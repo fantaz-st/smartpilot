@@ -59,7 +59,15 @@ export default async function NewsPost({ params, backHref, backLabel }) {
       </Typography>
 
       {p.featuredImage?.node?.sourceUrl ? (
-        <Box className={classes.hero} data-aos="fade-up" data-aos-delay="150">
+        <Box
+          component="a"
+          href={p.featuredImage.node.sourceUrl}
+          data-fancybox={`post-${p.slug}`}
+          data-caption={p.featuredImage.node.altText || p.title}
+          className={classes.hero}
+          data-aos="fade-up"
+          data-aos-delay="150"
+        >
           <Image
             src={p.featuredImage.node.sourceUrl}
             alt={p.featuredImage.node.altText || p.title}

@@ -13,7 +13,7 @@ const pxNumber = (v) => {
   return undefined;
 };
 
-export default function ImageBlock({ attributes = {} }) {
+export default function ImageBlock({ attributes = {}, galleryGroup = "gallery" }) {
   const { url, alt = "", caption, width, height, displayWidth, displayHeight, aspectRatio, align, scale, linkDestination, href, target, rel, blurDataURL } = attributes;
 
   if (!url) return null;
@@ -31,7 +31,7 @@ export default function ImageBlock({ attributes = {} }) {
     target: target || (!isInternal(linkHref) ? "_blank" : undefined),
     rel: rel || (!isInternal(linkHref) ? "noopener" : undefined),
     underline: "none",
-    ...(isMediaLink ? { "data-fancybox": "gallery", "data-caption": caption || alt || "" } : {}),
+    ...(isMediaLink ? { "data-fancybox": galleryGroup, "data-caption": caption || alt || "" } : {}),
   };
 
   const wNum = pxNumber(displayWidth) ?? pxNumber(width) ?? 1200;
@@ -64,7 +64,7 @@ export default function ImageBlock({ attributes = {} }) {
             <MUILink {...linkProps}>{Img}</MUILink>
           )
         ) : (
-          <a href={url} data-fancybox="gallery" data-caption={caption || alt || ""}>
+          <a href={url} data-fancybox={galleryGroup} data-caption={caption || alt || ""}>
             {Img}
           </a>
         )}
@@ -88,7 +88,7 @@ export default function ImageBlock({ attributes = {} }) {
       <MUILink {...linkProps}>{imgEl}</MUILink>
     )
   ) : (
-    <a href={url} data-fancybox="gallery" data-caption={caption || alt || ""}>
+    <a href={url} data-fancybox={galleryGroup} data-caption={caption || alt || ""}>
       {imgEl}
     </a>
   );

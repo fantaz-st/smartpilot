@@ -12,8 +12,9 @@ import ListItemBlock from "@/elements/ListItemBlock/ListItemBlock";
 import GroupBlock from "@/elements/GroupBlock/GroupBlock";
 import DetailsBlock from "@/elements/DetailsBlock/DetailsBlock";
 import TableBlock from "@/elements/TableBlock/TableBlock";
+import GalleryBlock from "@/elements/GalleryBlock/GalleryBlock";
 
-export default function BlockRenderer({ block }) {
+export default function BlockRenderer({ block, galleryGroup }) {
   if (!block) return null;
   const { name, attributes = {}, dynamicContent, innerBlocks } = block;
   switch (name) {
@@ -30,7 +31,9 @@ export default function BlockRenderer({ block }) {
     case "core/file":
       return <FileBlock attributes={attributes} />;
     case "core/image":
-      return <ImageBlock attributes={attributes} />;
+      return <ImageBlock attributes={attributes} galleryGroup={galleryGroup} />;
+    case "core/gallery":
+      return <GalleryBlock block={block} />;
     case "core/list":
       return <ListBlock block={block} />;
     case "core/list-item":
@@ -46,6 +49,6 @@ export default function BlockRenderer({ block }) {
       return <TableBlock headers={attributes.headers || []} rows={attributes.rows || []} caption={attributes.caption || ""} fixed={!!attributes.fixed} />;
 
     default:
-      return dynamicContent ? <HtmlBlock html={dynamicContent} /> : innerBlocks?.length ? innerBlocks.map((b, i) => <BlockRenderer key={b?.clientId || i} block={b} />) : null;
+      return dynamicContent ? <HtmlBlock html={dynamicContent} /> : innerBlocks?.length ? innerBlocks.map((b, i) => <BlockRenderer key={b?.clientId || i} block={b} galleryGroup={galleryGroup} />) : null;
   }
 }
