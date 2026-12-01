@@ -7,6 +7,7 @@ import Image from "next/image";
 import classes from "./NewsPost.module.css";
 import { wpLangFromLocale } from "@/lib/lang";
 import safeParseBlocks from "@/functions/safeParseBlocks";
+import { isWordPressImageUrl } from "@/lib/isWordPressImageUrl";
 
 export const revalidate = 300;
 
@@ -72,6 +73,7 @@ export default async function NewsPost({ params, backHref, backLabel }) {
             src={p.featuredImage.node.sourceUrl}
             alt={p.featuredImage.node.altText || p.title}
             fill
+            unoptimized={isWordPressImageUrl(p.featuredImage.node.sourceUrl)}
             sizes="(min-width: 1200px) 1100px, 92vw"
             className={classes.heroImg}
             priority

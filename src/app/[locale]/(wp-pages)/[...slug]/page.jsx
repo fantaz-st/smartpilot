@@ -8,6 +8,7 @@ import Link from "next/link";
 import classes from "./page.module.css";
 import { fmtDate } from "@/functions/date";
 import safeParseBlocks from "@/functions/safeParseBlocks";
+import { isWordPressImageUrl } from "@/lib/isWordPressImageUrl";
 
 import HomeIcon from "@mui/icons-material/Home";
 
@@ -99,6 +100,7 @@ export default async function WpPage(props) {
               src={page.featuredImage.node.sourceUrl}
               alt={page.featuredImage.node.altText || page.title}
               fill
+              unoptimized={isWordPressImageUrl(page.featuredImage.node.sourceUrl)}
               priority
               sizes="(min-width: 1200px) 1100px, 92vw"
               className={classes.heroImage}

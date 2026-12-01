@@ -2,6 +2,7 @@
 import Image from "next/image";
 import NextLink from "next/link";
 import { Box, Typography, Link as MUILink } from "@mui/material";
+import { isWordPressImageUrl } from "@/lib/isWordPressImageUrl";
 
 const isInternal = (href = "") => href.startsWith("/");
 const pxNumber = (v) => {
@@ -39,6 +40,7 @@ export default function ImageBlock({ attributes = {}, galleryGroup = "gallery" }
   const objectFit = scale === "contain" ? "contain" : "cover";
   const commonAlt = caption || alt || "";
   const imageLinkSx = { display: "block", width: "100%", lineHeight: 0 };
+  const unoptimized = isWordPressImageUrl(url);
 
   if (aspectRatio) {
     const Img = (
@@ -50,7 +52,7 @@ export default function ImageBlock({ attributes = {}, galleryGroup = "gallery" }
           maxWidth: typeof displayWidth === "number" ? `${displayWidth}px` : displayWidth || "100%",
         }}
       >
-        <Image src={url} fill style={{ objectFit }} alt={commonAlt} {...(blurDataURL ? { placeholder: "blur", blurDataURL } : {})} />
+        <Image src={url} fill unoptimized={unoptimized} style={{ objectFit }} alt={commonAlt} {...(blurDataURL ? { placeholder: "blur", blurDataURL } : {})} />
       </Box>
     );
 
@@ -78,7 +80,7 @@ export default function ImageBlock({ attributes = {}, galleryGroup = "gallery" }
     );
   }
 
-  const imgEl = <Image src={url} width={wNum} height={hNum} alt={commonAlt} quality={100} style={{ width: "100%", height: "auto", display: "block", objectFit }} sizes="(max-width: 360px) 100vw, (max-width: 1024px) 66vw, 50vw" {...(blurDataURL ? { placeholder: "blur", blurDataURL } : {})} />;
+  const imgEl = <Image src={url} width={wNum} height={hNum} unoptimized={unoptimized} alt={commonAlt} quality={100} style={{ width: "100%", height: "auto", display: "block", objectFit }} sizes="(max-width: 360px) 100vw, (max-width: 1024px) 66vw, 50vw" {...(blurDataURL ? { placeholder: "blur", blurDataURL } : {})} />;
 
   const content = linkProps ? (
     isInternal(linkProps.href) ? (
